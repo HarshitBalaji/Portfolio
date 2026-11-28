@@ -1,9 +1,7 @@
 // Standalone projects page.
 import { usePortfolio } from '../context/usePortfolio';
 
-function Projects({ embedded = false }) {
-  const CardHeading = embedded ? 'h3' : 'h2';
-  const Heading = embedded ? 'h2' : 'h1';
+function Projects() {
   const { content } = usePortfolio();
   const { projects, projectsPage } = content;
 
@@ -11,7 +9,7 @@ function Projects({ embedded = false }) {
     <section className="page-section projects-page">
       <div className="section-header">
         <span className="eyebrow">{projectsPage.eyebrow}</span>
-        <Heading>{projectsPage.title}</Heading>
+        <h1>{projectsPage.title}</h1>
         <p className="section-copy">{projectsPage.copy}</p>
       </div>
 
@@ -21,7 +19,7 @@ function Projects({ embedded = false }) {
           <article key={project.name} className="project-card">
             <div className="project-card-top">
               <span className="project-period">{project.period}</span>
-              <CardHeading>{project.name}</CardHeading>
+              <h2>{project.name}</h2>
               <p>{project.summary}</p>
             </div>
 

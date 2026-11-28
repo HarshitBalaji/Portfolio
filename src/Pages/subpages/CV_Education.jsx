@@ -11,9 +11,7 @@ const logos = {
   clarence: ClarenceLogo,
 };
 
-function CV_Education({ embedded = false }) {
-  const CardHeading = embedded ? 'h3' : 'h2';
-  const Heading = embedded ? 'h2' : 'h1';
+function CV_Education() {
   const { content } = usePortfolio();
   const { education, educationHeader } = content;
 
@@ -21,7 +19,7 @@ function CV_Education({ embedded = false }) {
     <section className="timeline-section">
       <div className="section-header compact">
         <span className="eyebrow">{educationHeader.eyebrow}</span>
-        <Heading>{educationHeader.title}</Heading>
+        <h1>{educationHeader.title}</h1>
       </div>
 
       <div className="timeline-list">
@@ -31,7 +29,7 @@ function CV_Education({ embedded = false }) {
             <div className="timeline-head">
               <img src={logos[item.logo]} alt={`${item.school} logo`} className="timeline-logo" />
               <div>
-                <CardHeading className="xp-role">{item.title}</CardHeading>
+                <h2 className="xp-role">{item.title}</h2>
                 <p className="xp-meta">{item.school} | {item.period} | {item.location}</p>
               </div>
             </div>

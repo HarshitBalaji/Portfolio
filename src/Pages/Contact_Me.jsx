@@ -35,7 +35,7 @@ function Contact_Me() {
     <section className="page-section contact-page">
       <article className="contact-card">
         <span className="eyebrow">{contactPage.eyebrow}</span>
-        <Heading>{contactPage.title}</Heading>
+        <h1>{contactPage.title}</h1>
         <p className="section-copy">{contactPage.copy}</p>
 
         <ul className="contact-list">
