@@ -11,7 +11,7 @@ function CV_Research({ embedded = false }) {
     <section className="timeline-section research-section">
       <div className="section-header compact">
         <span className="eyebrow">{researchHeader.eyebrow}</span>
-        <Heading>{researchHeader.title}</Heading>
+        <h1>{researchHeader.title}</h1>
       </div>
 
       <div className="timeline-list">
