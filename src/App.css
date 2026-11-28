@@ -142,31 +142,3 @@
     height: 42px;
   }
 }
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-}
-
-.brand:hover, .nav-link:hover { text-decoration: none; }
-.brand .page-title {
-  font: 650 clamp(.95rem, 2.4vw, 1.2rem)/1.2 'Segoe UI', sans-serif;
-}
-.brand .logoButton { width: 40px; height: 40px; flex: 0 0 40px; }
-.skip-link {
-  position: fixed;
-  z-index: 30;
-  top: .5rem;
-  left: .5rem;
-  padding: .6rem 1rem;
-  background: #101d2a;
-  transform: translateY(-150%);
-}
-.skip-link:focus { transform: none; }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
-
-@media (max-width: 900px) {
-  .language-toggle { width: auto; }
-  .nav-link { display: block; }
-}

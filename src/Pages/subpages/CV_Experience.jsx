@@ -9,7 +9,9 @@ const logos = {
   cair: CairLogo,
 };
 
-function CV_Experience() {
+function CV_Experience({ embedded = false }) {
+  const CardHeading = embedded ? 'h3' : 'h2';
+  const Heading = embedded ? 'h2' : 'h1';
   const { content } = usePortfolio();
   const { experience, experienceHeader } = content;
 
@@ -17,7 +19,7 @@ function CV_Experience() {
     <section className="timeline-section">
       <div className="section-header compact">
         <span className="eyebrow">{experienceHeader.eyebrow}</span>
-        <h1>{experienceHeader.title}</h1>
+        <Heading>{experienceHeader.title}</Heading>
       </div>
 
       <div className="timeline-list">
@@ -27,8 +29,8 @@ function CV_Experience() {
             <div className="timeline-head">
               <img src={logos[item.logo]} alt={`${item.company} logo`} className="timeline-logo" />
               <div>
-                <h2 className="xp-role">{item.role}</h2>
-                <p className="xp-meta">{[item.company, item.period, item.location].filter(Boolean).join(" · ")}</p>
+                <CardHeading className="xp-role">{item.role}</CardHeading>
+                <p className="xp-meta">{item.company} | {item.period} | {item.location}</p>
               </div>
             </div>
             <ul className="xp-bullets">

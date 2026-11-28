@@ -1,7 +1,9 @@
 // Standalone projects page.
 import { usePortfolio } from '../context/usePortfolio';
 
-function Projects() {
+function Projects({ embedded = false }) {
+  const CardHeading = embedded ? 'h3' : 'h2';
+  const Heading = embedded ? 'h2' : 'h1';
   const { content } = usePortfolio();
   const { projects, projectsPage } = content;
 
@@ -9,17 +11,17 @@ function Projects() {
     <section className="page-section projects-page">
       <div className="section-header">
         <span className="eyebrow">{projectsPage.eyebrow}</span>
-        <h1>{projectsPage.title}</h1>
+        <Heading>{projectsPage.title}</Heading>
         <p className="section-copy">{projectsPage.copy}</p>
       </div>
 
       <div className="projects-grid">
         {/* Each project card is generated from shared data in src/data/portfolio.js. */}
         {projects.map((project) => (
-          <article key={project.id} id={project.id} className="project-card">
+          <article key={project.name} className="project-card">
             <div className="project-card-top">
               <span className="project-period">{project.period}</span>
-              <h2>{project.name}</h2>
+              <CardHeading>{project.name}</CardHeading>
               <p>{project.summary}</p>
             </div>
 

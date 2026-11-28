@@ -1,0 +1,182 @@
+.scroll-portfolio {
+  --scroll-width: min(1180px, calc(100% - 2 * var(--page-gutter)));
+}
+
+.scroll-portfolio .hero-panel {
+  min-height: auto;
+  padding-bottom: clamp(2rem, 7vw, 5rem);
+}
+
+.scroll-portfolio .home-logo {
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-start;
+  transform: none;
+}
+
+.scroll-portfolio .home-logo .language-toggle {
+  width: auto;
+}
+
+.scroll-portfolio .options {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  color: var(--text-main);
+}
+
+.scroll-portfolio .options-primary {
+  background: var(--link);
+  border-color: var(--link);
+  color: #02066f;
+  font-weight: 700;
+}
+
+.scroll-portfolio .options-primary:hover {
+  background: #e2efff;
+}
+
+.scroll-portfolio .options-quiet {
+  background: transparent;
+  color: var(--link);
+  border-color: transparent;
+}
+
+.scroll-portfolio .options-quiet:hover {
+  border-color: var(--border);
+}
+
+.scroll-portfolio :focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+
+.scroll-index,
+.scroll-chapters,
+.scroll-portfolio .home-section {
+  width: var(--scroll-width);
+  margin-inline: auto;
+}
+
+.scroll-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding: .5rem;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.scroll-index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .75rem;
+  border-radius: 10px;
+}
+
+.scroll-index a:hover {
+  background: var(--surface-strong);
+}
+
+.scroll-chapters {
+  display: grid;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.scroll-chapter {
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding-top: clamp(1.4rem, 4vw, 3rem);
+  scroll-margin-top: 6rem;
+  overflow-wrap: anywhere;
+}
+
+.scroll-chapter .page-section {
+  padding-block: 0;
+}
+
+.scroll-chapter .section-header,
+.scroll-chapter .section-copy {
+  padding-inline: 0;
+}
+
+.scroll-chapter .intro-copy h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 3.5rem);
+}
+
+.scroll-chapter .project-card h3 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.scroll-portfolio [data-reveal] {
+  transition: opacity 440ms ease-out, transform 440ms ease-out;
+}
+
+.scroll-portfolio [data-reveal="pending"]:not(:focus-within, :target) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.scroll-portfolio :is(#overview, #top) {
+  scroll-margin-top: 6rem;
+}
+
+.back-to-top {
+  justify-self: start;
+}
+
+@media (max-width: 900px) {
+  .scroll-portfolio .hero-panel {
+    align-items: center;
+  }
+
+  .scroll-portfolio #tagline {
+    margin-inline: auto;
+  }
+
+  .scroll-portfolio .cta-links {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-portfolio [data-reveal],
+  .scroll-portfolio [data-reveal="pending"]:not(:focus-within, :target),
+  .scroll-portfolio .options {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+#home.scroll-portfolio,
+.scroll-chapters,
+.scroll-portfolio .home-section {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .scroll-portfolio #Name {
+    max-width: 100%;
+    margin-inline: 0;
+    font-size: clamp(2.2rem, 10vw, 3rem);
+  }
+
+  .scroll-portfolio .home-section .section-header,
+  .scroll-portfolio .home-section .section-copy,
+  .scroll-portfolio .stats-grid,
+  .scroll-portfolio .strength-grid {
+    padding-inline: 0;
+  }
+}
