@@ -2,7 +2,8 @@
 import ProfilePicture from '../../assets/profilepic.jpg';
 import { usePortfolio } from '../../context/usePortfolio';
 
-function CV_Intro() {
+function CV_Intro({ embedded = false }) {
+  const Heading = embedded ? 'h2' : 'h1';
   const { content } = usePortfolio();
   const { introTags, profile } = content;
 

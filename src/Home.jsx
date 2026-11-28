@@ -5,6 +5,13 @@ import './styles/CV_stylesheet.css';
 import './styles/scroll-portfolio.css';
 import Logo from './assets/logo.png';
 import { usePortfolio } from './context/usePortfolio';
+import Projects from './Pages/Projects';
+import Contact from './Pages/Contact_Me';
+import CVIntro from './Pages/subpages/CV_Intro';
+import Experience from './Pages/subpages/CV_Experience';
+import Education from './Pages/subpages/CV_Education';
+import Skills from './Pages/subpages/CV_Skills';
+import Research from './Pages/subpages/CV_Research';
 
 const sections = [
   { id: 'profile', path: '/app/about', Page: CVIntro },
@@ -109,22 +116,16 @@ function Home() {
         </div>
       </section>
 
-      {/* Home page project preview reuses the first three project records. */}
-      <section className="home-section featured-projects">
-        <div className="section-header">
-          <span className="eyebrow">{home.selectedEyebrow}</span>
-          <h2>{home.selectedTitle}</h2>
-        </div>
-        <div className="project-preview-grid">
-          {projects.slice(0, 3).map((project) => (
-            <article key={project.name} className="project-preview-card">
-              <span className="project-period">{project.period}</span>
-              <h3>{project.name}</h3>
-              <p>{project.summary}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <div className="scroll-chapters">
+        {sections.map(({ id, Page }) => (
+          <div className="scroll-chapter" id={id} key={id}>
+            {createElement(Page, { embedded: true })}
+          </div>
+        ))}
+        <a className="options options-quiet back-to-top" href="#top">
+          {german ? 'Nach oben' : 'Back to top'} <span aria-hidden="true">↑</span>
+        </a>
+      </div>
     </div>
   );
 }
