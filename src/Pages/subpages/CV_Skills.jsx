@@ -1,8 +1,7 @@
 // Skills section for the about area.
 import { usePortfolio } from '../../context/usePortfolio';
 
-function CV_Skills({ embedded = false }) {
-  const Heading = embedded ? 'h2' : 'h1';
+function CV_Skills() {
   const { content } = usePortfolio();
   const { learningNow, skillGroups, skillsHeader } = content;
 
@@ -10,7 +9,7 @@ function CV_Skills({ embedded = false }) {
     <section id="cv-skills">
       <div className="section-header compact">
         <span className="eyebrow">{skillsHeader.eyebrow}</span>
-        <Heading>{skillsHeader.title}</Heading>
+        <h1>{skillsHeader.title}</h1>
       </div>
 
       {/* Skill groups are data-driven so adding a new group only requires data changes. */}
