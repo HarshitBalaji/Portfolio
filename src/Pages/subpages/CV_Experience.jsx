@@ -9,7 +9,9 @@ const logos = {
   cair: CairLogo,
 };
 
-function CV_Experience() {
+function CV_Experience({ embedded = false }) {
+  const CardHeading = embedded ? 'h3' : 'h2';
+  const Heading = embedded ? 'h2' : 'h1';
   const { content } = usePortfolio();
   const { experience, experienceHeader } = content;
 
@@ -17,7 +19,7 @@ function CV_Experience() {
     <section className="timeline-section">
       <div className="section-header compact">
         <span className="eyebrow">{experienceHeader.eyebrow}</span>
-        <h1>{experienceHeader.title}</h1>
+        <Heading>{experienceHeader.title}</Heading>
       </div>
 
       <div className="timeline-list">

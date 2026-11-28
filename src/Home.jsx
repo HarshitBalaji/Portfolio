@@ -5,6 +5,13 @@ import { useNavigate } from 'react-router-dom';
 import './Home.css'
 import Logo from './assets/logo.png'
 import { usePortfolio } from './context/usePortfolio';
+import Projects from './Pages/Projects';
+import Contact from './Pages/Contact_Me';
+import CVIntro from './Pages/subpages/CV_Intro';
+import Experience from './Pages/subpages/CV_Experience';
+import Education from './Pages/subpages/CV_Education';
+import Skills from './Pages/subpages/CV_Skills';
+import Research from './Pages/subpages/CV_Research';
 
 function Cal({ home, profile }) {
   // Load the Cal.com embed once so the schedule CTA can open the configured event.
@@ -123,6 +130,17 @@ function Home() {
           ))}
         </div>
       </section>
+
+      <div className="scroll-chapters">
+        {sections.map(({ id, Page }) => (
+          <div className="scroll-chapter" id={id} key={id}>
+            {createElement(Page, { embedded: true })}
+          </div>
+        ))}
+        <a className="options options-quiet back-to-top" href="#top">
+          {german ? 'Nach oben' : 'Back to top'} <span aria-hidden="true">↑</span>
+        </a>
+      </div>
     </div>
   )
 }
