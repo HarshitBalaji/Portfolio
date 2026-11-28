@@ -109,7 +109,7 @@ export const portfolioContent = {
           "Integrated an IMX219-83 stereo camera; hardware is built and software development is in progress.",
         ],
         stack: ["5-DOF Arm", "Raspberry Pi 4", "StereoPi v2", "IMX219-83", "Computer Vision"],
-        repo: "https://github.com/HarshitBalaji/AVCAR_Simulation.git",
+        repo: "https://github.com/HarshitBalaji/HB-A5-01",
       },
       {
         name: "Lab Manager Application",
@@ -404,7 +404,7 @@ export const portfolioContent = {
           "Integration einer IMX219-83-Stereokamera; Hardware ist aufgebaut, Software befindet sich in Entwicklung.",
         ],
         stack: ["5-DOF Arm", "Raspberry Pi 4", "StereoPi v2", "IMX219-83", "Computer Vision"],
-        repo: "https://github.com/HarshitBalaji/AVCAR_Simulation.git",
+        repo: "https://github.com/HarshitBalaji/HB-A5-01",
       },
       {
         name: "Lab Manager Application",

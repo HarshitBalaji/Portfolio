@@ -2,7 +2,8 @@
 import ProfilePicture from '../../assets/profilepic.jpg';
 import { usePortfolio } from '../../context/usePortfolio';
 
-function CV_Intro() {
+function CV_Intro({ embedded = false }) {
+  const Heading = embedded ? 'h2' : 'h1';
   const { content } = usePortfolio();
   const { introTags, profile } = content;
 
@@ -14,7 +15,7 @@ function CV_Intro() {
 
       <div className="intro-copy">
         <span className="eyebrow">Profile</span>
-        <h1>{profile.fullName}</h1>
+        <Heading>{profile.fullName}</Heading>
         {/* Main intro text is sourced from the shared profile object. */}
         <p>{profile.intro}</p>
         <p>{profile.currentFocus}</p>
