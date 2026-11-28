@@ -3,7 +3,8 @@ import { useState } from "react";
 import "../styles/contact.css";
 import { usePortfolio } from "../context/usePortfolio";
 
-function Contact_Me() {
+function Contact_Me({ embedded = false }) {
+  const Heading = embedded ? 'h2' : 'h1';
   const { content } = usePortfolio();
   const { contactLinks, contactPage, profile } = content;
   const [formData, setFormData] = useState({
@@ -57,6 +58,9 @@ function Contact_Me() {
             </li>
           ))}
         </ul>
+        <a className="options" href={`https://cal.com/${profile.calLink}`}>
+          {content.home.ctaSchedule}
+        </a>
       </article>
 
       <article className="contact-card form-card">

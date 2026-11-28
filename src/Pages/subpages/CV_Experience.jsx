@@ -29,7 +29,7 @@ function CV_Experience({ embedded = false }) {
             <div className="timeline-head">
               <img src={logos[item.logo]} alt={`${item.company} logo`} className="timeline-logo" />
               <div>
-                <h2 className="xp-role">{item.role}</h2>
+                <CardHeading className="xp-role">{item.role}</CardHeading>
                 <p className="xp-meta">{item.company} | {item.period} | {item.location}</p>
               </div>
             </div>

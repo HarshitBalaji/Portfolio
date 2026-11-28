@@ -1,7 +1,9 @@
 // Research work section for conference papers and publications in progress.
 import { usePortfolio } from '../../context/usePortfolio';
 
-function CV_Research() {
+function CV_Research({ embedded = false }) {
+  const CardHeading = embedded ? 'h3' : 'h2';
+  const Heading = embedded ? 'h2' : 'h1';
   const { content } = usePortfolio();
   const { researchHeader, researchPapers } = content;
 
@@ -19,7 +21,7 @@ function CV_Research() {
               <span className="project-period">{paper.year}</span>
               {paper.award && <span className="project-period award-pill">{paper.award}</span>}
             </div>
-            <h2 className="xp-role">{paper.title}</h2>
+            <CardHeading className="xp-role">{paper.title}</CardHeading>
             <p className="xp-meta">Presented at {paper.conference}</p>
             <p className="research-summary">{paper.summary}</p>
             <ul className="project-detail-list">

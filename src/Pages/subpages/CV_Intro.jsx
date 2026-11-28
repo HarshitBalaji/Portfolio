@@ -15,7 +15,7 @@ function CV_Intro({ embedded = false }) {
 
       <div className="intro-copy">
         <span className="eyebrow">Profile</span>
-        <h1>{profile.fullName}</h1>
+        <Heading>{profile.fullName}</Heading>
         {/* Main intro text is sourced from the shared profile object. */}
         <p>{profile.intro}</p>
         <p>{profile.currentFocus}</p>
