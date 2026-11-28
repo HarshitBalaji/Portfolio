@@ -4,8 +4,9 @@ import "../styles/contact.css";
 import { usePortfolio } from "../context/usePortfolio";
 
 function Contact_Me() {
-  const { content } = usePortfolio();
+  const { content, language } = usePortfolio();
   const { contactLinks, contactPage, profile } = content;
+  const emailLink = contactLinks.find((item) => item.href?.startsWith("mailto:")).href;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -28,7 +29,7 @@ function Contact_Me() {
       `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
     );
 
-    window.location.href = `mailto:saiharshitbalaji@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `${emailLink}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -57,20 +58,26 @@ function Contact_Me() {
             </li>
           ))}
         </ul>
+        <a className="text-link" href={`https://cal.com/${profile.calLink}`}>
+          {content.home.ctaSchedule} →
+        </a>
       </article>
 
       <article className="contact-card form-card">
         <span className="eyebrow">{contactPage.noteEyebrow}</span>
         <h2>{contactPage.noteTitle}</h2>
+        <p className="section-copy">{language === "de"
+          ? "Das Formular öffnet einen Entwurf in Ihrer E-Mail-App."
+          : "This form opens a draft in your email app."}</p>
         <form className="message-form" onSubmit={handleSubmit}>
           {/* Keep field names aligned with formData keys. */}
           <label>
             <span>{contactPage.name}</span>
-            <input name="name" value={formData.name} onChange={handleChange} required />
+            <input autoComplete="name" name="name" value={formData.name} onChange={handleChange} required />
           </label>
           <label>
             <span>{contactPage.email}</span>
-            <input name="email" type="email" value={formData.email} onChange={handleChange} required />
+            <input autoComplete="email" name="email" type="email" value={formData.email} onChange={handleChange} required />
           </label>
           <label>
             <span>{contactPage.subject}</span>

@@ -253,3 +253,34 @@ img {
     font-size: clamp(1.9rem, 10vw, 2.8rem);
   }
 }
+
+:root {
+  --bg-start: #101827;
+  --bg-end: #1b3044;
+  --surface: rgba(240, 248, 255, .06);
+  --text-soft: #c7d4e1;
+  --link: #b1defa;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .15);
+  --radius: 16px;
+  --content-width: calc(100% - var(--page-gutter) * 2);
+}
+
+.site-content, .navbar { max-width: 1180px; }
+.site-header { background: #101827f5; }
+.navbar .nav-links { background-color: transparent; }
+.project-card, #main-content { scroll-margin-top: 6rem; }
+.project-card:target { border-color: var(--link); }
+.contact-list { overflow-wrap: anywhere; }
+.section-header h1, .section-header h2, .contact-card h1, .contact-card h2 {
+  font-family: inherit;
+  font-weight: 650;
+  line-height: 1.14;
+  letter-spacing: -.025em;
+}
+@media (max-width: 900px) {
+  .navbar .nav-links { background: #162437; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

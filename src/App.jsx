@@ -16,34 +16,28 @@ import { LanguageProvider } from './context/LanguageContext';
 function App() {
   return (
     <LanguageProvider>
-      <div className="app">
-      {/* BrowserRouter keeps navigation client-side for the portfolio. */}
       <BrowserRouter>
         <Routes>
-          {/* Public landing page. */}
-          <Route path="/" element={<Home />} />
-          {/* Shared shell for all inner pages that use the sticky header layout. */}
-          <Route path="/app" element={<Display />}>
-            {/* Default inner route keeps the same home content accessible from /app. */}
+          <Route element={<Display />}>
             <Route index element={<Home />} />
-            {/* About area is split into nested sections so the sidebar can stay mounted. */}
-            <Route path="about" element={<CV />}>
-              <Route index element={<CV_Intro />} />
-              <Route path="experience" element={<CV_Experience />} />
-              <Route path="research" element={<CV_Research />} />
-              <Route path="education" element={<CV_Education />} />
-              <Route path="skills" element={<CV_Skills />} />
+            <Route path="app">
+              <Route index element={<Home />} />
+              <Route path="about" element={<CV />}>
+                <Route index element={<CV_Intro />} />
+                <Route path="experience" element={<CV_Experience />} />
+                <Route path="research" element={<CV_Research />} />
+                <Route path="education" element={<CV_Education />} />
+                <Route path="skills" element={<CV_Skills />} />
+              </Route>
+              <Route path="work" element={<Projects />} />
+              <Route path="contact" element={<Contact />} />
             </Route>
-            <Route path="work" element={<Projects />} />
-            <Route path="contact" element={<Contact />} />
+            <Route path="*" element={<Home />} />
           </Route>
-          {/* Unknown routes fall back to the landing page. */}
-          <Route path="*" element={<Home />} />
         </Routes>
       </BrowserRouter>
-      </div>
     </LanguageProvider>
-  )
+  );
 }
 
-export default App
+export default App;

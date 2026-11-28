@@ -28,7 +28,7 @@ function CV_Experience() {
               <img src={logos[item.logo]} alt={`${item.company} logo`} className="timeline-logo" />
               <div>
                 <h2 className="xp-role">{item.role}</h2>
-                <p className="xp-meta">{item.company} | {item.period} | {item.location}</p>
+                <p className="xp-meta">{[item.company, item.period, item.location].filter(Boolean).join(" · ")}</p>
               </div>
             </div>
             <ul className="xp-bullets">
