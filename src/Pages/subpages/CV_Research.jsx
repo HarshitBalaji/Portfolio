@@ -2,7 +2,7 @@
 import { usePortfolio } from '../../context/usePortfolio';
 
 function CV_Research() {
-  const { content, language } = usePortfolio();
+  const { content } = usePortfolio();
   const { researchHeader, researchPapers } = content;
 
   return (
@@ -20,16 +20,14 @@ function CV_Research() {
               {paper.award && <span className="project-period award-pill">{paper.award}</span>}
             </div>
             <h2 className="xp-role">{paper.title}</h2>
-            <p className="xp-meta">{language === "de" ? "Vorgestellt bei" : "Presented at"} {paper.conference}</p>
+            <p className="xp-meta">Presented at {paper.conference}</p>
             <p className="research-summary">{paper.summary}</p>
             <ul className="project-detail-list">
               {paper.contributions.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="research-publication">
-              {paper.doi ? <a href={`https://doi.org/${paper.doi}`}>{paper.publication}</a> : paper.publication}
-            </p>
+            <p className="research-publication">{paper.publication}</p>
             <div className="tag-row">
               {paper.highlights.map((item) => (
                 <span key={item} className="tag">{item}</span>

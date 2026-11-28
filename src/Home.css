@@ -1,81 +1,251 @@
+/* Home page sections stack vertically beneath the hero. */
 #home {
   display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: 2.5rem;
+  padding: 0 0 2rem;
 }
 
+/* Desktop hero keeps the existing landing-page feel. */
 .hero-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, 28%);
+  min-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(1.5rem, 5vw, 4.5rem) 0 0.5rem;
+  text-align: center;
+  padding: 1rem 24px 3rem;
+  position: relative;
 }
 
-.hero-greeting, .project-source {
-  color: var(--link);
-  font-weight: 600;
-  margin: 0 0 .65rem;
+/* The logo is slightly offset for the requested desktop alignment. */
+.home-logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  align-self: stretch;
+  margin-bottom: 1rem;
+  transform: translate(0.25rem, 0.25rem);
 }
 
-.hero-panel h1 {
-  font-size: clamp(2.3rem, 5.3vw, 4.65rem);
-  line-height: 1.06;
-  letter-spacing: -.045em;
-  margin: 0;
-  text-wrap: balance;
+.hero-greeting {
+  margin: 1.5rem 0 0.75rem 0;
+  font-size: 1.4rem;
+  font-weight: 400;
 }
 
-.hero-intro {
-  max-width: 57ch;
+#Name {
+  font-family: 'Bropella', sans-serif;
+  font-size: clamp(4.4rem, 8vw, 6rem);
+  line-height: 0.95;
+  margin: 0.35rem 0 0.85rem 0.25rem;
+  font-weight: 400;
+}
+
+#tagline {
+  max-width: 40rem;
+  margin: 0 auto;
   color: var(--text-soft);
-  font-size: clamp(1rem, 1.7vw, 1.22rem);
-  margin: 1.2rem 0 1.5rem;
+  font-size: 1.08rem;
 }
 
-.hero-portrait {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+/* Call-to-action block groups the quick navigation actions together. */
+.CTA {
+  margin-top: 3.5rem;
+  display: grid;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.CTA p {
+  margin: 0;
 }
 
 .cta-links {
   display: flex;
   flex-wrap: wrap;
-  gap: .65rem;
-}
-
-.options {
-  display: inline-flex;
-  align-items: center;
-  padding: .7rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: var(--text-main);
-}
-
-.primary-action {
-  background: var(--link);
-  color: #101d2a;
-  font-weight: 700;
-}
-
-.home-section h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); }
-.strength-grid, .project-preview-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: center;
   gap: 1rem;
 }
 
-.home-section .glass-card { padding: 1.25rem; }
-.home-section h3 { margin: 0 0 .45rem; }
-.home-section p { margin-top: 0; }
-.home-section article p:last-child { color: var(--text-soft); margin-bottom: 0; }
-.text-link { display: inline-block; margin-top: 1rem; font-weight: 600; }
+.options {
+  padding: 0.8rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
 
-@media (max-width: 680px) {
-  .hero-panel, .strength-grid, .project-preview-grid { grid-template-columns: 1fr; }
-  .hero-portrait { display: none; }
+.options:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.13);
+  text-decoration: none;
+}
+
+.home-section {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 0 1rem;
+}
+
+/* Reusable card grids for home-page summary sections. */
+.stats-grid,
+.strength-grid,
+.project-preview-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.stat-card {
+  padding: 1.4rem;
+  text-align: left;
+}
+
+.stat-card strong {
+  display: block;
+  font-family: 'Bropella', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+}
+
+.stat-card span {
+  color: var(--text-soft);
+}
+
+.strength-grid,
+.project-preview-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.glass-card,
+.project-preview-card {
+  padding: 1.5rem;
+}
+
+.glass-card h3,
+.project-preview-card h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.2rem;
+}
+
+.glass-card p,
+.project-preview-card p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.section-header,
+.section-copy {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.home-section .section-header {
+  margin-bottom: 0.35rem;
+}
+
+/* Desktop hero tuning: larger logo, tighter top spacing, and calmer display text. */
+@media (min-width: 901px) {
+  .hero-panel {
+    min-height: calc(100vh - 96px);
+    justify-content: flex-start;
+    padding-top: clamp(0.75rem, 2vh, 1.5rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .home-logo {
+    margin-bottom: clamp(1.25rem, 3vh, 2rem);
+  }
+
+  .home-logo img {
+    height: clamp(78px, 6vw, 96px);
+  }
+
+  .hero-greeting {
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+
+  #Name {
+    font-size: clamp(3.8rem, 6vw, 4.8rem);
+    margin-top: 0.2rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .CTA {
+    margin-top: 2.5rem;
+  }
+
+  .home-section .section-header h2 {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+  }
+}
+
+/* Home page collapses into a left-aligned mobile layout below this breakpoint. */
+@media (max-width: 900px) {
+  .hero-panel {
+    min-height: auto;
+    align-items: flex-start;
+    text-align: center;
+    
+  }
+
+  .home-logo {
+    justify-content: flex-start;
+  }
+
+  #tagline {
+    margin: 0;
+  }
+
+  .CTA {
+    width: 100%;
+  }
+
+  .cta-links {
+    justify-content: flex-start;
+  }
+
+  .section-header,
+  .section-copy {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .strength-grid,
+  .stats-grid,
+  .project-preview-grid
+  {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+  
+}
+
+@media (max-width: 600px) {
+  #Name {
+    font-size: 3rem;
+  }
+
+  .hero-greeting {
+    margin-top: 1.75rem;
+    font-size: 1.15rem;
+  }
+
+  .cta-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .options {
+    text-align: center;
+  }
 }

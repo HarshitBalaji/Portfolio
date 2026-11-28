@@ -1,46 +1,65 @@
-import { useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import logo from '../assets/logo.png';
+// Shared site navigation used inside the sticky application shell.
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import Logo from '../assets/logo.png'
 import { usePortfolio } from '../context/usePortfolio';
 
-export default function Navbar() {
+function Navbar() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const { content, language, toggleLanguage } = usePortfolio();
-  const [open, setOpen] = useState(false);
-  const toggle = useRef(null);
-  const german = language === 'de';
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
+  const pageTitle = content.pageTitles[location.pathname] || 'Portfolio';
 
   return (
-    <div className="navbar" onKeyDown={(event) => {
-      if (event.key === 'Escape' && open) {
-        setOpen(false);
-        toggle.current.focus();
-      }
-    }}>
-      <Link className="brand" to="/" onClick={() => setOpen(false)}>
-        <img className="logoButton" src={logo} alt="" width="40" height="40" />
-        <span className="page-title">{content.profile.name}</span>
-      </Link>
-      <div className="nav-actions">
-        <button ref={toggle} type="button" className="menu-toggle" aria-controls="site-nav"
-          aria-expanded={open} aria-label={german ? 'Menü' : 'Menu'}
-          onClick={() => setOpen(!open)}>
-          <span /><span /><span />
+    <div className="navbar">
+      <button className="brand" onClick={() => navigate('/')} type="button">
+        <img className="logoButton" src={Logo} alt="logo" height="50" />
+        <span className="page-title">{pageTitle}</span>
+      </button>
+
+      {/* Hamburger button only becomes visible on smaller screens via CSS. */}
+      <button
+        type="button"
+        className="menu-toggle"
+        aria-expanded={isMenuOpen}
+        aria-label="Toggle navigation"
+        onClick={() => setIsMenuOpen((open) => !open)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
+      {/* Navigation items come from shared data so labels and routes live in one place. */}
+      <nav className={`nav-links ${isMenuOpen ? 'is-open' : ''}`}>
+        {content.navItems.map((item) => (
+          <button
+            key={item.path}
+            type="button"
+            className={`nav-link ${location.pathname === item.path ? 'is-active' : ''}`}
+            onClick={() => navigate(item.path)}
+          >
+            {item.label}
+          </button>
+        ))}
+        <button
+          type="button"
+          className="language-toggle"
+          onClick={toggleLanguage}
+          aria-label={`Switch language to ${content.language.label}`}
+        >
+          {language.toUpperCase()} / {content.language.short}
         </button>
-        <nav id="site-nav" aria-label={german ? 'Hauptnavigation' : 'Main navigation'}
-          className={`nav-links ${open ? 'is-open' : ''}`}>
-          {content.navItems.map(({ path, label }) => (
-            <NavLink key={path} to={path} end={path === '/'}
-              className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
-              onClick={() => setOpen(false)}>
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-        <button type="button" className="language-toggle" onClick={toggleLanguage}
-          aria-label={german ? 'Switch to English' : 'Auf Deutsch wechseln'}>
-          {content.language.short}
-        </button>
-      </div>
+      </nav>
     </div>
-  );
+  )
 }
+
+export default Navbar
