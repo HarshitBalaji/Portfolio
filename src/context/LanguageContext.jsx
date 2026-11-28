@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { portfolioContent } from '../data/portfolio';
 import { LanguageContext } from './LanguageState';
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language') === 'de' ? 'de' : 'en');
+  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language') || 'en');
 
   const value = useMemo(() => {
     const content = portfolioContent[language] || portfolioContent.en;
@@ -11,13 +11,14 @@ export function LanguageProvider({ children }) {
     return {
       content,
       language,
-      toggleLanguage: () => setLanguage((current) => current === 'en' ? 'de' : 'en'),
+      toggleLanguage: () => {
+        setLanguage((current) => {
+          const next = current === 'en' ? 'de' : 'en';
+          localStorage.setItem('portfolio-language', next);
+          return next;
+        });
+      },
     };
-  }, [language]);
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-    localStorage.setItem('portfolio-language', language);
   }, [language]);
 
   return (

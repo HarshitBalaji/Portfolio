@@ -16,7 +16,7 @@ function Projects() {
       <div className="projects-grid">
         {/* Each project card is generated from shared data in src/data/portfolio.js. */}
         {projects.map((project) => (
-          <article key={project.id} id={project.id} className="project-card">
+          <article key={project.name} className="project-card">
             <div className="project-card-top">
               <span className="project-period">{project.period}</span>
               <h2>{project.name}</h2>

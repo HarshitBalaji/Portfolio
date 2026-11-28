@@ -9,10 +9,11 @@ function CV_Intro() {
   return (
     <section id="cv-content" className="intro-layout">
       <div className="intro-image-wrap">
-        <img src={ProfilePicture} alt={profile.fullName} className="profile-image" />
+        <img src={ProfilePicture} alt="Profile" className="profile-image" />
       </div>
 
       <div className="intro-copy">
+        <span className="eyebrow">Profile</span>
         <h1>{profile.fullName}</h1>
         {/* Main intro text is sourced from the shared profile object. */}
         <p>{profile.intro}</p>
