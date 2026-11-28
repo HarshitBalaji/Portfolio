@@ -191,10 +191,12 @@
 
   #cv-navigator {
     position: static;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(180px, 1fr);
-    overflow-x: auto;
-    padding-bottom: 0.35rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: .4rem;
+  }
+
+  .sidebar {
+    padding: .65rem;
   }
 
   .cv-panel {
@@ -215,4 +217,9 @@
   .cv-panel {
     padding: 1rem;
   }
+}
+
+.cv-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
